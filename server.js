@@ -11,9 +11,21 @@ const { createClient } = require('@supabase/supabase-js');
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-const anthropic = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
-const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
-const resend = new Resend(process.env.RESEND_API_KEY);
+// Les services externes sont optionnels : sans clé, le site s'affiche quand même
+// (les fonctions concernées échouent proprement au lieu de faire planter tout le site).
+function missingService(name) {
+  const fail = () => { throw new Error(`${name} non configuré (clé API manquante)`); };
+  return new Proxy({}, { get: () => new Proxy(fail, { get: () => fail, apply: fail }) });
+}
+const anthropic = process.env.ANTHROPIC_API_KEY
+  ? new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY })
+  : missingService('Anthropic');
+const stripe = process.env.STRIPE_SECRET_KEY
+  ? new Stripe(process.env.STRIPE_SECRET_KEY)
+  : missingService('Stripe');
+const resend = process.env.RESEND_API_KEY
+  ? new Resend(process.env.RESEND_API_KEY)
+  : missingService('Resend');
 
 const supabase = (process.env.SUPABASE_URL && process.env.SUPABASE_SERVICE_KEY)
   ? createClient(process.env.SUPABASE_URL, process.env.SUPABASE_SERVICE_KEY)
