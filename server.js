@@ -221,7 +221,7 @@ app.post('/api/candidature', async (req, res) => {
 
   try {
     await resend.emails.send({
-      from: 'L\'Ascension Djen <onboarding@resend.dev>',
+      from: 'L\'Ascension Djen <contact@lamethodedjen.fr>',
       to: process.env.EMAIL_DJEN,
       subject: `✦ Nouvelle candidature — ${prenom}`,
       html: `
@@ -260,7 +260,7 @@ app.post('/api/quiz-lead', async (req, res) => {
   if (!prenom || !email) return res.json({ ok: false });
   try {
     await resend.emails.send({
-      from: 'La méthode Djen <onboarding@resend.dev>',
+      from: 'La méthode Djen <contact@lamethodedjen.fr>',
       to: process.env.EMAIL_DJEN,
       subject: `✦ Nouvelle participante au quiz — ${prenom}`,
       html: `<p style="font-family:sans-serif;font-size:15px;color:#1A1416;">
@@ -288,7 +288,7 @@ app.post('/api/quiz-result', async (req, res) => {
     ).join('') : '';
 
     await resend.emails.send({
-      from: 'La méthode Djen <onboarding@resend.dev>',
+      from: 'La méthode Djen <contact@lamethodedjen.fr>',
       to: process.env.EMAIL_DJEN,
       subject: `✦ Résultat quiz — ${prenom} · ${profil}`,
       html: `
@@ -391,7 +391,7 @@ Q13 : ${q10 || '—'}`;
 
   try {
     await resend.emails.send({
-      from: 'La méthode Djen <onboarding@resend.dev>',
+      from: 'La méthode Djen <contact@lamethodedjen.fr>',
       to: process.env.EMAIL_DJEN,
       subject: `✦ Nouveau lead — ${prenom || email} — ${archetype || 'archétype inconnu'}`,
       text: corps,
@@ -431,7 +431,7 @@ app.post('/api/waitlist', async (req, res) => {
     // Notifier Djen
     try {
       await resend.emails.send({
-        from: 'La méthode Djen <onboarding@resend.dev>',
+        from: 'La méthode Djen <contact@lamethodedjen.fr>',
         to: process.env.EMAIL_DJEN,
         subject: `✦ Nouvelle inscription waitlist — La Formation Djen`,
         text: `Nouvelle inscription sur la liste d'attente de La Formation Djen.\n\nEmail : ${email}\nTotal inscrits : ${waitlist.length}`,
@@ -545,7 +545,7 @@ Colle ce profil dans Claude avec le prompt Curve Mentor pour générer l'Emprein
 
   try {
     await resend.emails.send({
-      from: 'La méthode Djen <onboarding@resend.dev>',
+      from: 'La méthode Djen <contact@lamethodedjen.fr>',
       to: process.env.EMAIL_DJEN,
       subject: `✦ Profil complet — Empreinte Djen — ${prenom}`,
       text: corps,
@@ -707,7 +707,7 @@ async function handleReconstructionPaid(session, meta) {
   const now = new Date().toLocaleString('fr-FR', { timeZone: 'Europe/Paris' });
 
   await resend.emails.send({
-    from: 'La méthode Djen <onboarding@resend.dev>',
+    from: 'La méthode Djen <contact@lamethodedjen.fr>',
     to: session.customer_email,
     subject: `✦ Ta séance La Reconstruction est confirmée`,
     text: `Ta séance La Reconstruction est confirmée.
@@ -725,7 +725,7 @@ Djen`,
   });
 
   await resend.emails.send({
-    from: 'La méthode Djen <onboarding@resend.dev>',
+    from: 'La méthode Djen <contact@lamethodedjen.fr>',
     to: process.env.EMAIL_DJEN,
     subject: `✦ Nouvelle réservation La Reconstruction — ${meta.nom} — ${dateFr} ${heure}`,
     text: `✦ Nouvelle réservation — La Reconstruction
@@ -822,7 +822,7 @@ async function envoyerEmailGuide(session, meta) {
 
   // Email à la cliente avec PDF en pièce jointe (+ copie à Djen en BCC)
   await resend.emails.send({
-    from: 'Djen <onboarding@resend.dev>',
+    from: 'Djen <contact@lamethodedjen.fr>',
     to: emailCliente,
     bcc: process.env.EMAIL_DJEN,
     subject: `✦ Ton guide est là${profil ? ` — Profil ${profil}` : ''}, ${prenom}`,
@@ -835,7 +835,7 @@ async function envoyerEmailGuide(session, meta) {
 
   // Notification à Djen
   await resend.emails.send({
-    from: 'La méthode Djen <onboarding@resend.dev>',
+    from: 'La méthode Djen <contact@lamethodedjen.fr>',
     to: process.env.EMAIL_DJEN,
     subject: `✦ Nouvelle vente Guide 12€ — ${profil || 'profil inconnu'} — ${prenom}`,
     text: `Nouvelle vente — Le Rituel qui Endort le Chasseur (12€)\n\nPrénom : ${prenom}\nEmail : ${emailCliente}\nProfil quiz : ${profil || 'non détecté'}\nDate : ${now}\n\nEmail de confirmation envoyé à la cliente.`,
@@ -899,7 +899,7 @@ Délai de livraison : 48h maximum.
 Colle ces réponses dans Claude avec le prompt Curve Mentor pour générer le programme complet.`;
 
   await resend.emails.send({
-    from: 'La méthode Djen <onboarding@resend.dev>',
+    from: 'La méthode Djen <contact@lamethodedjen.fr>',
     to: process.env.EMAIL_DJEN,
     subject: `✦ Nouvelle commande — Programme 97€ — ${prenom}`,
     text: corps,
