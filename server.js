@@ -222,7 +222,7 @@ app.post('/api/candidature', async (req, res) => {
   try {
     await resend.emails.send({
       from: 'L\'Ascension Djen <contact@lamethodedjen.fr>',
-      to: process.env.EMAIL_DJEN,
+      to: 'contact@lamethodedjen.fr',
       subject: `✦ Nouvelle candidature — ${prenom}`,
       html: `
 <div style="font-family:sans-serif;max-width:620px;color:#1A1416;">
@@ -261,7 +261,7 @@ app.post('/api/quiz-lead', async (req, res) => {
   try {
     await resend.emails.send({
       from: 'La méthode Djen <contact@lamethodedjen.fr>',
-      to: process.env.EMAIL_DJEN,
+      to: 'contact@lamethodedjen.fr',
       subject: `✦ Nouvelle participante au quiz — ${prenom}`,
       html: `<p style="font-family:sans-serif;font-size:15px;color:#1A1416;">
         <strong>${prenom}</strong> a commencé le quiz.<br><br>
@@ -289,7 +289,7 @@ app.post('/api/quiz-result', async (req, res) => {
 
     await resend.emails.send({
       from: 'La méthode Djen <contact@lamethodedjen.fr>',
-      to: process.env.EMAIL_DJEN,
+      to: 'contact@lamethodedjen.fr',
       subject: `✦ Résultat quiz — ${prenom} · ${profil}`,
       html: `
 <div style="font-family:sans-serif;max-width:600px;color:#1A1416;">
@@ -392,7 +392,7 @@ Q13 : ${q10 || '—'}`;
   try {
     await resend.emails.send({
       from: 'La méthode Djen <contact@lamethodedjen.fr>',
-      to: process.env.EMAIL_DJEN,
+      to: 'contact@lamethodedjen.fr',
       subject: `✦ Nouveau lead — ${prenom || email} — ${archetype || 'archétype inconnu'}`,
       text: corps,
     });
@@ -432,7 +432,7 @@ app.post('/api/waitlist', async (req, res) => {
     try {
       await resend.emails.send({
         from: 'La méthode Djen <contact@lamethodedjen.fr>',
-        to: process.env.EMAIL_DJEN,
+        to: 'contact@lamethodedjen.fr',
         subject: `✦ Nouvelle inscription waitlist — La Formation Djen`,
         text: `Nouvelle inscription sur la liste d'attente de La Formation Djen.\n\nEmail : ${email}\nTotal inscrits : ${waitlist.length}`,
       });
@@ -546,7 +546,7 @@ Colle ce profil dans Claude avec le prompt Curve Mentor pour générer l'Emprein
   try {
     await resend.emails.send({
       from: 'La méthode Djen <contact@lamethodedjen.fr>',
-      to: process.env.EMAIL_DJEN,
+      to: 'contact@lamethodedjen.fr',
       subject: `✦ Profil complet — Empreinte Djen — ${prenom}`,
       text: corps,
     });
@@ -726,7 +726,7 @@ Djen`,
 
   await resend.emails.send({
     from: 'La méthode Djen <contact@lamethodedjen.fr>',
-    to: process.env.EMAIL_DJEN,
+    to: 'contact@lamethodedjen.fr',
     subject: `✦ Nouvelle réservation La Reconstruction — ${meta.nom} — ${dateFr} ${heure}`,
     text: `✦ Nouvelle réservation — La Reconstruction
 
@@ -805,7 +805,7 @@ async function envoyerEmailGuide(session, meta) {
     <p style="font-size:0.88rem;color:#6A5560;line-height:1.7;border-top:1px solid #E8DDE2;padding-top:24px;">Ton guide complet est en pièce jointe de cet email. Si tu ne le vois pas, vérifie tes spams ou réponds à cet email.</p>
   </div>
   <div style="background:#FAFAFA;padding:24px 40px;border-top:1px solid #E8DDE2;text-align:center;">
-    <p style="font-size:0.72rem;color:#6A5560;margin:0;">La méthode Djen · ${process.env.EMAIL_DJEN}</p>
+    <p style="font-size:0.72rem;color:#6A5560;margin:0;">La méthode Djen · ${'contact@lamethodedjen.fr'}</p>
   </div>
 </div>`;
 
@@ -824,7 +824,7 @@ async function envoyerEmailGuide(session, meta) {
   await resend.emails.send({
     from: 'Djen <contact@lamethodedjen.fr>',
     to: emailCliente,
-    bcc: process.env.EMAIL_DJEN,
+    bcc: 'contact@lamethodedjen.fr',
     subject: `✦ Ton guide est là${profil ? ` — Profil ${profil}` : ''}, ${prenom}`,
     html: emailCliente_html,
     attachments: [{
@@ -836,7 +836,7 @@ async function envoyerEmailGuide(session, meta) {
   // Notification à Djen
   await resend.emails.send({
     from: 'La méthode Djen <contact@lamethodedjen.fr>',
-    to: process.env.EMAIL_DJEN,
+    to: 'contact@lamethodedjen.fr',
     subject: `✦ Nouvelle vente Guide 12€ — ${profil || 'profil inconnu'} — ${prenom}`,
     text: `Nouvelle vente — Le Rituel qui Endort le Chasseur (12€)\n\nPrénom : ${prenom}\nEmail : ${emailCliente}\nProfil quiz : ${profil || 'non détecté'}\nDate : ${now}\n\nEmail de confirmation envoyé à la cliente.`,
   });
@@ -900,7 +900,7 @@ Colle ces réponses dans Claude avec le prompt Curve Mentor pour générer le pr
 
   await resend.emails.send({
     from: 'La méthode Djen <contact@lamethodedjen.fr>',
-    to: process.env.EMAIL_DJEN,
+    to: 'contact@lamethodedjen.fr',
     subject: `✦ Nouvelle commande — Programme 97€ — ${prenom}`,
     text: corps,
   });
