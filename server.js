@@ -208,14 +208,8 @@ RÈGLES ABSOLUES :
 
 // ─── POST /api/candidature ───────────────────────────────────────────────────
 app.post('/api/candidature', async (req, res) => {
-  const { prenom, email, objectif, situation, pourquoi } = req.body;
+  const { prenom, email, situation, pourquoi } = req.body;
   if (!prenom || !email) return res.json({ ok: false });
-
-  const OBJECTIF_LABELS = {
-    'prise-de-poids': 'Prise de poids',
-    'perte-de-poids': 'Perte de poids',
-    'les-deux': 'Recomposition (prise + perte)',
-  };
 
   const now = new Date().toLocaleString('fr-FR', { timeZone: 'Europe/Paris' });
 
@@ -235,10 +229,6 @@ app.post('/api/candidature', async (req, res) => {
     <tr>
       <td style="padding:10px 14px;background:#F8F6F3;font-size:0.75rem;letter-spacing:0.1em;text-transform:uppercase;color:#6A5560;">Email</td>
       <td style="padding:10px 14px;font-size:0.95rem;border-bottom:1px solid #F0E8EC;"><a href="mailto:${email}" style="color:#922245;">${email}</a></td>
-    </tr>
-    <tr>
-      <td style="padding:10px 14px;background:#F8F6F3;font-size:0.75rem;letter-spacing:0.1em;text-transform:uppercase;color:#6A5560;">Objectif</td>
-      <td style="padding:10px 14px;font-size:0.95rem;color:#1A1416;border-bottom:1px solid #F0E8EC;">${OBJECTIF_LABELS[objectif] || objectif || '—'}</td>
     </tr>
   </table>
   <p style="font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;color:#6A5560;margin-bottom:8px;">Sa situation</p>
