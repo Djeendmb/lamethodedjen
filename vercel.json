@@ -9,7 +9,7 @@
       "src": "server.js",
       "use": "@vercel/node",
       "config": {
-        "includeFiles": ["index.html", "guides/**"]
+        "includeFiles": ["index.html", "quiz.html", "guides/**"]
       }
     }
   ],

@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quiz L'Ascension Djen — Quelle version de toi a pris ta place ?</title>
+  <meta name="description" content="7 questions pour découvrir ce qui t'empêche de te sentir à ta place, alors que de l'extérieur, tout va bien." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --rose:      #8B1D3F;
+      --rose-mid:  #B04466;
+      --rose-pale: #F2E8ED;
+      --ink:       #1C1416;
+      --ink-mid:   #4A3540;
+      --ink-light: #7A6570;
+      --cream:     #FFFDF9;
+      --off:       #F7F3EE;
+      --line:      #E8DDE2;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', Georgia, sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      font-size: 16px;
+      line-height: 1.5;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 32px;
+      background: rgba(255,253,249,0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    /* ── WRAP ── */
+    .quiz-wrap {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 64px 24px 100px;
+    }
+
+    /* ── BTN ── */
+    .btn {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: #fff;
+      background: var(--rose);
+      padding: 15px 38px;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .btn:hover { background: #6E1A34; }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    /* ── INTRO ── */
+    .intro { text-align: center; }
+
+    .intro-label {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--rose);
+      margin-bottom: 20px;
+    }
+
+    .intro h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 5.5vw, 3rem);
+      font-weight: 400;
+      line-height: 1.15;
+      text-wrap: balance;
+      margin-bottom: 20px;
+    }
+
+    .intro h1 em { font-style: italic; color: var(--rose); }
+
+    .intro p {
+      font-size: 0.95rem;
+      font-weight: 300;
+      color: var(--ink-mid);
+      line-height: 1.8;
+      max-width: 440px;
+      margin: 0 auto 44px;
+    }
+
+    /* ── PROGRESS ── */
+    .progress-wrap { margin-bottom: 48px; }
+
+    .progress-info {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-light);
+      margin-bottom: 10px;
+    }
+
+    .progress-track {
+      height: 2px;
+      background: var(--line);
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--rose);
+      transition: width 0.35s ease;
+    }
+
+    /* ── QUESTION ── */
+    .q-num {
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--rose);
+      margin-bottom: 14px;
+    }
+
+    .q-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.4rem, 3.8vw, 1.9rem);
+      font-weight: 400;
+      line-height: 1.3;
+      margin-bottom: 36px;
+      text-wrap: balance;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .opt {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 17px 20px;
+      background: var(--off);
+      border: 1px solid var(--line);
+      cursor: pointer;
+      text-align: left;
+      transition: border-color 0.15s, background 0.15s;
+      width: 100%;
+    }
+
+    .opt:hover { border-color: var(--rose-mid); background: var(--cream); }
+    .opt.selected { border-color: var(--rose); background: var(--rose-pale); pointer-events: none; }
+
+    .opt-letter {
+      flex-shrink: 0;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 1px solid var(--ink-light);
+      font-size: 0.68rem;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink-light);
+      margin-top: 2px;
+      transition: border-color 0.15s, color 0.15s;
+    }
+
+    .opt.selected .opt-letter { border-color: var(--rose); color: var(--rose); background: white; }
+
+    .opt-text {
+      font-size: 0.9rem;
+      font-weight: 300;
+      color: var(--ink-mid);
+      line-height: 1.65;
+      padding-top: 2px;
+    }
+
+    /* ── EMAIL CAPTURE ── */
+    .email-h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.6rem, 4.5vw, 2.3rem);
+      font-weight: 400;
+      line-height: 1.2;
+      margin-bottom: 16px;
+      text-wrap: balance;
+    }
+
+    .email-h2 em { font-style: italic; color: var(--rose); }
+
+    .email-sub {
+      font-size: 0.9rem;
+      font-weight: 300;
+      color: var(--ink-mid);
+      line-height: 1.8;
+      margin-bottom: 36px;
+    }
+
+    .form-group { margin-bottom: 20px; }
+
+    .form-group label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-mid);
+      margin-bottom: 8px;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 14px 16px;
+      background: var(--cream);
+      border: 1px solid var(--line);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 300;
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .form-group input:focus { border-color: var(--rose); }
+
+    .form-err {
+      display: none;
+      color: var(--rose);
+      font-size: 0.8rem;
+      margin-top: 12px;
+    }
+
+    /* ── RESULT ── */
+    .res-header {
+      text-align: center;
+      padding: 48px 0 40px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 44px;
+    }
+
+    .res-eyebrow {
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--rose);
+      display: block;
+      margin-bottom: 14px;
+    }
+
+    .res-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.2rem, 6vw, 3.4rem);
+      font-weight: 500;
+      line-height: 1.1;
+      margin-bottom: 14px;
+    }
+
+    .res-tagline {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      font-style: italic;
+      font-weight: 300;
+      color: var(--ink-mid);
+    }
+
+    .res-section { margin-bottom: 32px; }
+
+    .res-section-label {
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--rose);
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    .res-section p {
+      font-size: 0.95rem;
+      font-weight: 300;
+      color: var(--ink-mid);
+      line-height: 1.85;
+    }
+
+    .res-exercise {
+      background: var(--off);
+      border-left: 2px solid var(--rose);
+      padding: 24px 24px 24px 28px;
+      margin: 36px 0 56px;
+    }
+
+    .res-exercise .res-section-label { margin-bottom: 12px; }
+
+    .res-exercise p {
+      font-size: 0.93rem;
+      font-weight: 300;
+      color: var(--ink);
+      line-height: 1.85;
+    }
+
+    .res-cta {
+      border-top: 1px solid var(--line);
+      padding-top: 52px;
+      text-align: center;
+    }
+
+    .res-cta-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      font-style: italic;
+      font-weight: 300;
+      color: var(--ink-mid);
+      line-height: 1.85;
+      max-width: 460px;
+      margin: 0 auto 36px;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 24px;
+      text-align: center;
+      font-size: 0.75rem;
+      font-weight: 300;
+      color: var(--ink-light);
+    }
+
+    @media (max-width: 480px) {
+      nav { padding: 16px 20px; }
+      .quiz-wrap { padding: 44px 20px 80px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a class="nav-logo" href="/">L'Ascension Djen</a>
+  </nav>
+
+  <div class="quiz-wrap">
+
+    <!-- INTRO -->
+    <div id="s-intro" class="intro">
+      <span class="intro-label">Quiz · L'Ascension Djen</span>
+      <h1>Quelle version de toi<br><em>a pris ta place ?</em></h1>
+      <p>7 questions pour découvrir ce qui t'empêche de te sentir à ta place, alors que de l'extérieur, tout va bien.</p>
+      <button class="btn" id="btn-start">Commencer</button>
+    </div>
+
+    <!-- QUESTIONS -->
+    <div id="s-questions" style="display:none;">
+      <div class="progress-wrap">
+        <div class="progress-info">
+          <span id="prog-label">Question 1 sur 10</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="prog-fill" style="width:10%"></div>
+        </div>
+      </div>
+      <div id="q-content"></div>
+    </div>
+
+    <!-- EMAIL CAPTURE -->
+    <div id="s-email" style="display:none;">
+      <h2 class="email-h2">Tu y es presque.<br><em>Découvre ton profil.</em></h2>
+      <p class="email-sub">Entre ton prénom et ton email pour accéder à ton résultat complet — et à l'exercice personnalisé pour commencer dès cette semaine.</p>
+      <form id="email-form">
+        <div class="form-group">
+          <label for="q-prenom">Prénom</label>
+          <input type="text" id="q-prenom" placeholder="Ton prénom" autocomplete="given-name" required />
+        </div>
+        <div class="form-group">
+          <label for="q-email">Email</label>
+          <input type="email" id="q-email" placeholder="ton@email.com" autocomplete="email" required />
+        </div>
+        <button type="submit" class="btn" id="btn-reveal">Voir mon profil →</button>
+        <p class="form-err" id="email-err">Une erreur est survenue. Réessaie.</p>
+      </form>
+    </div>
+
+    <!-- RESULT -->
+    <div id="s-result" style="display:none;">
+      <div class="res-header">
+        <span class="res-eyebrow" id="res-eyebrow">Ton profil</span>
+        <div class="res-name" id="res-name"></div>
+        <div class="res-tagline" id="res-tagline"></div>
+      </div>
+
+      <div class="res-section">
+        <span class="res-section-label">Ce que tu vis</span>
+        <p id="res-vie"></p>
+      </div>
+
+      <div class="res-section">
+        <span class="res-section-label">Ce que ça te coûte</span>
+        <p id="res-cout"></p>
+      </div>
+
+      <div class="res-section">
+        <span class="res-section-label">La vraie toi</span>
+        <p id="res-vraie"></p>
+      </div>
+
+      <div class="res-exercise">
+        <span class="res-section-label">À pratiquer cette semaine</span>
+        <p id="res-pratique"></p>
+      </div>
+
+      <div class="res-cta">
+        <p class="res-cta-text">Ce profil n'est pas qui tu es. C'est la version que la vie t'a appris à jouer. La vraie toi est toujours là.<br><br>Si tu es prête à arrêter de la faire attendre, L'Ascension est un accompagnement individuel de 3 mois pour te retrouver, te choisir et devenir celle que tu sais être.</p>
+        <a class="btn" href="/#candidature">Je candidate à L'Ascension</a>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>
+    <p>L'Ascension Djen — Accompagnement individuel</p>
+  </footer>
+
+  <script>
+    const QUESTIONS = [
+      {
+        num: 1,
+        text: "Le dimanche soir, tu ressens surtout…",
+        options: [
+          { l: 'A', t: "La pression de la semaine que tu vas devoir tenir." },
+          { l: 'B', t: "L'impression d'être en retard sur ta propre vie." },
+          { l: 'C', t: "L'envie de commencer enfin ce que tu repousses depuis des mois." },
+          { l: 'D', t: "Que tu as encore donné ton week-end aux autres." },
+        ]
+      },
+      {
+        num: 2,
+        text: "Une amie t'annonce une grande nouvelle. Au fond de toi…",
+        options: [
+          { l: 'A', t: "Tu la félicites, puis tu retournes à ce que tu as à faire." },
+          { l: 'B', t: "Tu es contente pour elle, mais une petite voix te demande : « Et moi ? »" },
+          { l: 'C', t: "Tu te dis que toi aussi, tu sais comment faire. Il faut juste t'y mettre." },
+          { l: 'D', t: "Tu es tellement heureuse pour elle que tu oublies de penser à toi." },
+        ]
+      },
+      {
+        num: 3,
+        text: "Ton téléphone est rempli de…",
+        options: [
+          { l: 'A', t: "Listes de choses à faire." },
+          { l: 'B', t: "Comptes de femmes qui vivent la vie que tu veux." },
+          { l: 'C', t: "Podcasts, livres audio et captures d'écran de citations." },
+          { l: 'D', t: "Messages auxquels tu dois répondre." },
+        ]
+      },
+      {
+        num: 4,
+        text: "En amour, ce qui te fait le plus peur…",
+        options: [
+          { l: 'A', t: "Montrer que tu as besoin de quelqu'un." },
+          { l: 'B', t: "Ne jamais vivre la relation dont tu rêves." },
+          { l: 'C', t: "Savoir exactement ce qui ne va pas… et le revivre quand même." },
+          { l: 'D', t: "Te perdre encore une fois pour quelqu'un." },
+        ]
+      },
+      {
+        num: 5,
+        text: "Ton rapport à l'argent…",
+        options: [
+          { l: 'A', t: "Tu gagnes bien ta vie, mais tu ne t'autorises pas à en profiter." },
+          { l: 'B', t: "Tu as l'impression de ne jamais gagner assez, comparé aux autres." },
+          { l: 'C', t: "Tu sais ce qu'il faudrait faire, mais tu ne le fais pas." },
+          { l: 'D', t: "Tu dépenses plus facilement pour les autres que pour toi." },
+        ]
+      },
+      {
+        num: 6,
+        text: "Si tu pouvais changer une seule chose dès demain…",
+        options: [
+          { l: 'A', t: "Arrêter de tout porter seule." },
+          { l: 'B', t: "Arrêter de te comparer." },
+          { l: 'C', t: "Passer enfin à l'action." },
+          { l: 'D', t: "Oser dire non." },
+        ]
+      },
+      {
+        num: 7,
+        text: "La phrase que tu dis le plus souvent…",
+        options: [
+          { l: 'A', t: "« Je gère. »" },
+          { l: 'B', t: "« Un jour, ce sera mon tour. »" },
+          { l: 'C', t: "« Je sais. »" },
+          { l: 'D', t: "« C'est pas grave, pour moi. »" },
+        ]
+      },
+      // Questions de qualification (ne changent pas le profil)
+      {
+        num: 8,
+        text: "Tu as…",
+        options: [
+          { l: 'A', t: "Moins de 25 ans" },
+          { l: 'B', t: "Entre 25 et 32 ans" },
+          { l: 'C', t: "Entre 33 et 40 ans" },
+          { l: 'D', t: "Plus de 40 ans" },
+        ]
+      },
+      {
+        num: 9,
+        text: "Aujourd'hui, tu es…",
+        options: [
+          { l: 'A', t: "Salariée" },
+          { l: 'B', t: "Cadre ou manager" },
+          { l: 'C', t: "Entrepreneuse ou indépendante" },
+          { l: 'D', t: "Étudiante" },
+          { l: 'E', t: "Autre" },
+        ]
+      },
+      {
+        num: 10,
+        text: "Si tu trouvais l'accompagnement qui te correspond vraiment, serais-tu prête à investir en toi dans les 3 prochains mois ?",
+        options: [
+          { l: 'A', t: "Oui, je suis prête." },
+          { l: 'B', t: "Oui, si je sens que c'est le bon." },
+          { l: 'C', t: "Pas pour l'instant." },
+        ]
+      },
+    ];
+
+    const PROFILES = {
+      A: {
+        name: 'La Forte',
+        tagline: 'Forte pour tout le monde, sauf pour toi.',
+        vie: "Tu gères tout. Le travail, les autres, les imprévus. On compte sur toi, on t'admire même. Mais le soir, quand tout s'arrête, il reste un vide que personne ne voit.",
+        cout: "À force d'être solide, tu as oublié que tu avais le droit d'être fragile. Ta valeur, tu la mesures à ce que tu portes, pas à qui tu es.",
+        vraie: "Une femme qui n'a plus besoin de prouver qu'elle tient debout pour se sentir légitime.",
+        pratique: "Chaque soir, écris une chose que tu as faite pour toi, et pas pour quelqu'un d'autre. Si la page reste vide, c'est déjà une réponse.",
+      },
+      B: {
+        name: 'La Spectatrice',
+        tagline: 'Tout le monde avance, sauf moi.',
+        vie: "Tu regardes la vie des autres défiler. Leur couple, leur réussite, leurs voyages. Tu es contente pour elles, vraiment. Mais une petite voix te répète que ton tour ne vient pas.",
+        cout: "Tu vis ta vie en comparaison. Et une vie comparée n'est jamais assez bien.",
+        vraie: "Une femme qui avance sur son propre chemin, à son rythme, sans regarder à côté.",
+        pratique: "Chaque fois que tu te compares, note ce que cette femme a et que tu veux vraiment. Pas ce qu'elle montre, ce que toi, tu veux. Ta liste te dira où tu veux aller.",
+      },
+      C: {
+        name: "L'Éternelle Élève",
+        tagline: 'Je sais. Mais je ne fais pas.',
+        vie: "Tu as tout lu, tout écouté, tout compris. Tu pourrais donner des conseils à tes amies, et tu le fais. Mais dans ta propre vie, rien ne bouge vraiment.",
+        cout: "Chaque nouveau livre te donne l'impression d'avancer. En réalité, il te permet de repousser le moment où tu devras passer à l'action.",
+        vraie: "Une femme qui n'a plus besoin d'une information de plus, parce qu'elle vit enfin ce qu'elle sait.",
+        pratique: "Choisis UNE chose que tu sais depuis longtemps et que tu n'appliques pas. Fais-la une fois, cette semaine. Une seule.",
+      },
+      D: {
+        name: "L'Effacée",
+        tagline: "C'est pas grave, pour moi.",
+        vie: "Tu t'adaptes. À ton couple, à ta famille, à tes amis, à tes collègues. Tu es celle qui comprend, qui arrange, qui fait passer les autres avant. Et petit à petit, tu ne sais plus très bien ce que toi, tu veux.",
+        cout: "Les gens aiment une version de toi qui n'est pas toi. Et toi, tu te perds un peu plus à chaque « c'est pas grave ».",
+        vraie: "Une femme qui ose dire non, et qu'on aime pour qui elle est vraiment.",
+        pratique: "Dis non une fois à quelque chose que tu n'as pas envie de faire. Sans te justifier. Observe ce que tu ressens après.",
+      },
+    };
+
+    // ── State ──
+    let currentQ = 0;
+    const answers = new Array(10).fill(null);
+
+    function calculateProfile() {
+      const count = { A: 0, B: 0, C: 0, D: 0 };
+      for (let i = 0; i < 7; i++) {
+        const a = answers[i];
+        if (a && count[a] !== undefined) count[a]++;
+      }
+      const max = Math.max(...Object.values(count));
+      const winners = Object.keys(count).filter(k => count[k] === max);
+      if (winners.length === 1) return winners[0];
+      // Tie → Q7 answer decides
+      if (answers[6] && winners.includes(answers[6])) return answers[6];
+      return winners[0] || 'A';
+    }
+
+    function renderQuestion(idx) {
+      const q = QUESTIONS[idx];
+      document.getElementById('prog-label').textContent = `Question ${idx + 1} sur 10`;
+      document.getElementById('prog-fill').style.width = ((idx + 1) / 10 * 100) + '%';
+
+      document.getElementById('q-content').innerHTML = `
+        <div class="q-num">Question ${q.num}</div>
+        <div class="q-text">${q.text}</div>
+        <div class="options">
+          ${q.options.map(opt => `
+            <button class="opt" onclick="pick(this, ${idx}, '${opt.l}')">
+              <span class="opt-letter">${opt.l}</span>
+              <span class="opt-text">${opt.t}</span>
+            </button>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function pick(el, idx, letter) {
+      document.querySelectorAll('.opt').forEach(b => b.classList.remove('selected'));
+      el.classList.add('selected');
+      answers[idx] = letter;
+
+      setTimeout(() => {
+        if (idx < 9) {
+          currentQ = idx + 1;
+          renderQuestion(currentQ);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } else {
+          show('s-email');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      }, 320);
+    }
+
+    function show(id) {
+      ['s-intro','s-questions','s-email','s-result'].forEach(s => {
+        document.getElementById(s).style.display = s === id ? 'block' : 'none';
+      });
+    }
+
+    document.getElementById('btn-start').addEventListener('click', () => {
+      show('s-questions');
+      renderQuestion(0);
+    });
+
+    document.getElementById('email-form').addEventListener('submit', async e => {
+      e.preventDefault();
+      const btn = document.getElementById('btn-reveal');
+      btn.disabled = true;
+      btn.textContent = 'Chargement…';
+      document.getElementById('email-err').style.display = 'none';
+
+      const prenom = document.getElementById('q-prenom').value.trim();
+      const email  = document.getElementById('q-email').value.trim();
+      const profile = calculateProfile();
+
+      const q8txt = QUESTIONS[7].options.find(o => o.l === answers[7])?.t || '—';
+      const q9txt = QUESTIONS[8].options.find(o => o.l === answers[8])?.t || '—';
+      const q10txt = QUESTIONS[9].options.find(o => o.l === answers[9])?.t || '—';
+
+      try {
+        await fetch('/api/quiz-submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            prenom, email, profile,
+            profileName: PROFILES[profile].name,
+            q8: q8txt, q9: q9txt, q10: q10txt,
+          }),
+        });
+      } catch (_) {}
+
+      // Toujours afficher le résultat, même si l'API échoue
+      displayResult(profile, prenom);
+    });
+
+    function displayResult(profile, prenom) {
+      const p = PROFILES[profile];
+      document.getElementById('res-eyebrow').textContent = `Ton profil, ${prenom}`;
+      document.getElementById('res-name').textContent = p.name;
+      document.getElementById('res-tagline').textContent = `« ${p.tagline} »`;
+      document.getElementById('res-vie').textContent = p.vie;
+      document.getElementById('res-cout').textContent = p.cout;
+      document.getElementById('res-vraie').textContent = p.vraie;
+      document.getElementById('res-pratique').textContent = p.pratique;
+      show('s-result');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>

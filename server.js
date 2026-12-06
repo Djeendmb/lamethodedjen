@@ -677,6 +677,63 @@ app.post('/api/reconstruction/book', async (req, res) => {
   }
 });
 
+// ─── GET /quiz ────────────────────────────────────────────────────────────────
+app.get('/quiz', (req, res) => {
+  res.sendFile(path.join(__dirname, 'quiz.html'));
+});
+
+// ─── POST /api/quiz-submit ────────────────────────────────────────────────────
+app.post('/api/quiz-submit', async (req, res) => {
+  const { prenom, email, profile, profileName, q8, q9, q10 } = req.body;
+  if (!prenom || !email) return res.json({ ok: false });
+
+  const now = new Date().toLocaleString('fr-FR', { timeZone: 'Europe/Paris' });
+  const prioritaire = q10 === 'Oui, je suis prête.';
+
+  try {
+    await resend.emails.send({
+      from: 'L\'Ascension Djen <onboarding@resend.dev>',
+      to: process.env.EMAIL_DJEN,
+      subject: `${prioritaire ? '⭐ PRIORITAIRE — ' : ''}Quiz — ${prenom} · ${profileName}`,
+      html: `
+<div style="font-family:sans-serif;max-width:620px;color:#1A1416;">
+  <p style="font-size:13px;color:#6A5560;margin-bottom:24px;">${now}</p>
+  ${prioritaire ? `<p style="background:#F2E8ED;border-left:3px solid #8B1D3F;padding:12px 16px;font-size:0.85rem;color:#8B1D3F;margin-bottom:24px;"><strong>Candidate prioritaire</strong> — elle a répondu « Oui, je suis prête » à la Q10.</p>` : ''}
+  <table style="width:100%;border-collapse:collapse;margin-bottom:28px;">
+    <tr>
+      <td style="padding:10px 14px;background:#F8F6F3;font-size:0.75rem;letter-spacing:0.1em;text-transform:uppercase;color:#6A5560;width:120px;">Prénom</td>
+      <td style="padding:10px 14px;font-size:0.95rem;color:#1A1416;border-bottom:1px solid #F0E8EC;"><strong>${prenom}</strong></td>
+    </tr>
+    <tr>
+      <td style="padding:10px 14px;background:#F8F6F3;font-size:0.75rem;letter-spacing:0.1em;text-transform:uppercase;color:#6A5560;">Email</td>
+      <td style="padding:10px 14px;font-size:0.95rem;border-bottom:1px solid #F0E8EC;"><a href="mailto:${email}" style="color:#922245;">${email}</a></td>
+    </tr>
+    <tr>
+      <td style="padding:10px 14px;background:#F8F6F3;font-size:0.75rem;letter-spacing:0.1em;text-transform:uppercase;color:#6A5560;">Profil</td>
+      <td style="padding:10px 14px;font-size:0.95rem;color:#1A1416;border-bottom:1px solid #F0E8EC;"><strong>${profile} — ${profileName}</strong></td>
+    </tr>
+    <tr>
+      <td style="padding:10px 14px;background:#F8F6F3;font-size:0.75rem;letter-spacing:0.1em;text-transform:uppercase;color:#6A5560;">Âge</td>
+      <td style="padding:10px 14px;font-size:0.95rem;color:#1A1416;border-bottom:1px solid #F0E8EC;">${q8 || '—'}</td>
+    </tr>
+    <tr>
+      <td style="padding:10px 14px;background:#F8F6F3;font-size:0.75rem;letter-spacing:0.1em;text-transform:uppercase;color:#6A5560;">Situation</td>
+      <td style="padding:10px 14px;font-size:0.95rem;color:#1A1416;border-bottom:1px solid #F0E8EC;">${q9 || '—'}</td>
+    </tr>
+    <tr>
+      <td style="padding:10px 14px;background:#F8F6F3;font-size:0.75rem;letter-spacing:0.1em;text-transform:uppercase;color:#6A5560;">Prête à investir</td>
+      <td style="padding:10px 14px;font-size:0.95rem;color:#1A1416;">${q10 || '—'}</td>
+    </tr>
+  </table>
+</div>`,
+    });
+  } catch (err) {
+    console.error('Quiz submit email error:', err.message);
+  }
+
+  res.json({ ok: true });
+});
+
 // ─── Fallback → index.html ────────────────────────────────────────────────────
 app.get('*', (req, res) => {
   res.sendFile(path.join(__dirname, 'index.html'));
