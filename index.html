@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>L'Ascension Djen — Arrête de subir. Deviens enfin la femme que tu es.</title>
-  <meta name="description" content="Un accompagnement individuel de 3 mois pour te débloquer, comprendre tes schémas et construire la vie que tu mérites. Mindset, corps, habitudes." />
+  <title>L'Ascension Djen — Reconnais ta valeur. Choisis-toi. Deviens.</title>
+  <meta name="description" content="3 mois d'accompagnement individuel pour reconnaître ta valeur, te choisir et devenir la femme que tu sais être — en amour, avec l'argent et dans ta vie." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
@@ -113,7 +113,17 @@
       color: var(--ink-mid);
       max-width: 520px;
       line-height: 1.8;
-      margin-bottom: 48px;
+      margin-bottom: 28px;
+    }
+
+    .hero-tagline {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem;
+      font-weight: 400;
+      font-style: italic;
+      color: var(--ink);
+      line-height: 1.6;
+      margin-bottom: 44px;
     }
 
     .btn {
@@ -741,6 +751,40 @@
       margin-top: 44px;
     }
 
+    /* ── STEPS (comment rejoindre) ───────────────────────────── */
+    .steps-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin: 32px 0 40px;
+    }
+    .step-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 18px;
+    }
+    .step-n {
+      flex-shrink: 0;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--rose);
+      color: var(--rose);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+    }
+    .step-item p {
+      font-size: 0.93rem;
+      font-weight: 300;
+      color: var(--ink-mid);
+      line-height: 1.75;
+      padding-top: 5px;
+    }
+
     /* ── FOOTER ───────────────────────────────────────────────── */
     footer {
       border-top: 1px solid var(--line);
@@ -764,112 +808,98 @@
   <!-- HERO -->
   <div class="hero">
     <span class="hero-label">Accompagnement individuel · 3 mois</span>
-    <h1>Tu subis ta vie.<br><em>Il est temps de la vivre.</em></h1>
-    <p class="hero-sub">Un accompagnement pour comprendre ce qui te bloque vraiment, casser tes schémas et construire une version de toi qui avance — dans sa tête, dans son corps, dans sa vie.</p>
-    <a class="btn" href="#candidature">Je candidate pour L'Ascension Djen</a>
+    <h1>Tu réussis à l'extérieur.<br><em>Mais à l'intérieur, tu ne te sens pas à ta place.</em></h1>
+    <p class="hero-sub">L'Ascension Djen, c'est 3 mois d'accompagnement individuel pour reconnaître enfin ta valeur, te choisir, et devenir la femme que tu sais être au fond de toi — en amour, avec l'argent et dans ta vie de tous les jours.</p>
+    <p class="hero-tagline">Tu as assez lu sur la femme que tu veux être.<br>Maintenant, tu la deviens.</p>
+    <a class="btn" href="#candidature">Je candidate</a>
     <p class="hero-aside">Places limitées — je n'accompagne qu'un petit nombre de femmes en même temps.</p>
   </div>
 
   <div class="rule"></div>
 
-  <!-- TU TE RECONNAIS -->
+  <!-- POUR QUI -->
   <div class="reconnais">
     <div class="reconnais-inner">
       <div class="reconnais-left">
         <span class="label">C'est pour toi si…</span>
-        <h2>Tu te reconnais ?</h2>
-        <p>Si tu as hoché la tête à au moins deux de ces phrases, cet accompagnement est pour toi.</p>
+        <h2>L'Ascension est<br>faite pour toi</h2>
       </div>
       <ul class="reconnais-list">
-        <li>Tu regardes les autres avancer et tu ne comprends pas pourquoi toi, tu restes à la même place.</li>
-        <li>Tu joues un rôle dans ta vie au lieu de la diriger vraiment — au travail, dans tes relations, avec toi-même.</li>
-        <li>Dans l'amour, tu attends qu'on te choisisse plutôt que d'être celle qui choisit.</li>
-        <li>Tu sais que tu es capable de plus, mais quelque chose te retient et tu n'arrives pas à mettre le doigt dessus.</li>
-        <li>Tu te répètes que tu es « comme ça » — et au fond, tu n'y crois plus vraiment.</li>
-        <li>Tu es prête à faire le vrai travail, pas juste à lire des livres de développement personnel.</li>
+        <li>Tu as entre 25 et 40 ans, tu travailles — salariée, cadre ou entrepreneuse.</li>
+        <li>De l'extérieur, on te voit forte et accomplie. À l'intérieur, tu doutes de ta valeur et tu ne te sens jamais vraiment à la hauteur.</li>
+        <li>Tu te compares, et tu as l'impression que tout le monde avance sauf toi.</li>
+        <li>Tu as lu les livres, écouté les podcasts. En théorie, tu sais ce que tu vaux. Mais tu ne le ressens pas.</li>
+        <li>Tu veux être aimée pour qui tu es, gagner à la hauteur de ta valeur, et vivre une vie qui te ressemble vraiment.</li>
+        <li>Tu sens qu'il y a en toi une femme qui attend sa place, et tu ne veux plus la faire attendre.</li>
       </ul>
     </div>
   </div>
 
-  <!-- MON HISTOIRE -->
-  <div class="wrap histoire">
-    <span class="label">Qui suis-je</span>
-    <h2>Mon histoire</h2>
-    <p>Il y a quelques années, j'étais perdue. Une rupture m'a mise à terre — plus de repères, plus de confiance, plus de sens. Je ne savais plus qui j'étais ni vers quoi j'allais.</p>
-    <p>Je n'ai pas accepté de rester comme ça. J'ai cherché, testé, échoué, recommencé. J'ai plongé dans la psychologie, la PNL (programmation neurolinguistique), le fonctionnement du cerveau — pas par curiosité intellectuelle, mais parce que j'avais besoin de comprendre ce qui m'avait bloquée pour pouvoir m'en sortir. Jusqu'à comprendre une chose : ce qui m'avait bloquée, c'était pas les circonstances. C'était mes schémas — ce que je croyais mériter, ce que je m'autorisais, la façon dont je me voyais.</p>
-    <p>Quand j'ai travaillé ça, tout a changé. Mon corps, mes relations, ma façon d'avancer. Je me suis reconstruite de l'intérieur — et ça s'est vu à l'extérieur aussi.</p>
-    <p>Aujourd'hui j'accompagne des femmes incroyables qui ne savent pas encore qu'elles le sont.</p>
-    <div class="histoire-quote">
-      <p>Un mind de psy dans un corps de baddie.</p>
+  <!-- PAS POUR TOI -->
+  <div class="pasp">
+    <div class="pasp-inner">
+      <span class="label">Sois honnête avec toi-même</span>
+      <h2>Ce n'est <em>pas</em> pour toi si…</h2>
+      <div class="pasp-list">
+        <p class="pasp-item">Tu cherches une solution miracle en quelques jours.</p>
+        <p class="pasp-item">Tu veux encore de la théorie, un PDF ou une vidéo de plus.</p>
+        <p class="pasp-item">Tu n'es pas prête à te remettre en question et à pratiquer chaque semaine.</p>
+      </div>
     </div>
   </div>
 
   <div class="rule"></div>
 
-  <!-- LA MÉTHODE -->
-  <div class="piliers-bg">
-    <div class="wrap" style="padding-bottom: 0;">
-      <span class="label">La méthode</span>
-      <h2>Chaque semaine,<br><em>on travaille sur un point précis.</em></h2>
-      <p style="font-size:0.95rem;font-weight:300;color:var(--ink-mid);line-height:1.8;max-width:580px;margin-bottom:40px;">Un schéma identifié, des outils concrets, une application dans la semaine. Pas de la théorie — du travail réel qui produit des résultats rapides.</p>
-    </div>
-    <div class="piliers-grid">
-      <div class="pilier">
-        <div class="pilier-num">I</div>
-        <h3>Le mental</h3>
-        <p>Tes schémas, tes croyances limitantes, ce qui te fait te saboter ou rester petite. On les identifie, on les comprend, on les remplace.</p>
-      </div>
-      <div class="pilier">
-        <div class="pilier-num">II</div>
-        <h3>Le corps</h3>
-        <p>Le mental évolue, le corps suit. Un plan alimentation et sport vient en support — pour que la transformation soit complète.</p>
-      </div>
-      <div class="pilier">
-        <div class="pilier-num">III</div>
-        <h3>Les habitudes</h3>
-        <p>Un quotidien qui te ressemble vraiment, ancré dans la durée — pour que les changements restent bien après les 3 mois.</p>
-      </div>
+  <!-- QUI SUIS-JE -->
+  <div class="wrap histoire">
+    <span class="label">Qui suis-je</span>
+    <h2>Je suis Djen.</h2>
+    <p>Pendant des années, mon corps a été le centre de ma vie. Le sport, le physique, la prise de poids : c'est de ça que je parlais, c'est comme ça qu'on me connaissait. J'étais directrice de magasin, je gérais une équipe, j'avais des abonnés. De l'extérieur, tout allait bien.</p>
+    <p><em>Peut-être que toi aussi, de l'extérieur, tout va bien.</em></p>
+    <p>Et puis octobre 2025. Une rupture amoureuse. Je suis tombée malade, j'ai perdu énormément de poids. Et pourtant, c'est devenu le meilleur moment de ma vie. Parce que c'est là que j'ai compris : le corps est un détail. La tête, c'est 80 % du travail. Ton physique, c'est la conséquence de ce qui se passe dans ta tête.</p>
+    <p>J'ai surtout compris que je m'étais perdue. Dix ans plus tôt, j'étais la première à prendre des risques. Je me suis présentée à Miss Côte d'Ivoire France. Je me suis lancée sur YouTube. J'ai arrêté mes études. Et au fil des années, avec le travail, avec le quotidien, je suis devenue conditionnée, sans même m'en rendre compte. Je n'osais plus. Dans ma relation, je n'étais même plus moi. La personne qui a partagé ma vie ne m'a jamais vraiment connue : elle a connu une version conditionnée de moi.</p>
+    <p><em>Et toi, combien de personnes autour de toi connaissent vraiment la vraie toi ?</em></p>
+    <p>Alors j'ai choisi la solitude. Pour savoir qui j'étais sans ma famille, sans mes proches, sans mon travail, sans mes diplômes, sans mes abonnés. Juste moi. Je me suis beaucoup cherchée, avec la psychologie et la PNL (programmation neurolinguistique). J'ai fait le ménage, j'ai fait le tri.</p>
+    <p>Et c'est là que j'ai retrouvé mon rêve de petite fille. Ce rêve qu'on a tous quand on est enfant, notre vraie raison de vivre, et qu'on perd avec le temps.</p>
+    <p>C'est ça que je veux te rendre : la connexion avec toi. La vraie toi. Parce que quand tu te connais vraiment, tu n'as plus peur de rien. Tu sais qui tu es, tu sais ce que tu vaux, tu sais où tu veux aller. Et tu arrêtes d'attendre.</p>
+    <div class="histoire-quote">
+      <p>On n'a qu'une vie. Le chemin, c'est notre vie. C'est pour ça que j'ai créé L'Ascension.</p>
     </div>
   </div>
 
-  <!-- CE QUI EST INCLUS -->
+  <div class="rule"></div>
+
+  <!-- CE QUE TU REÇOIS -->
   <div class="wrap">
     <span class="label">Le cadre — pendant 3 mois</span>
-    <h2>Ce qui est inclus</h2>
+    <h2>Ce que tu reçois</h2>
     <div class="inclus-list">
       <div class="inclus-item">
         <span class="inclus-n">01</span>
         <div class="inclus-body">
           <strong>1 visio d'1h15 par semaine</strong>
-          <p>Un point psychologique précis à chaque session — schéma, croyance, blocage — avec les outils concrets pour l'appliquer dès la semaine suivante.</p>
+          <p>Centrée sur un blocage précis qui t'empêche d'avancer — avec les outils concrets pour l'appliquer dès la semaine suivante.</p>
         </div>
       </div>
       <div class="inclus-item">
         <span class="inclus-n">02</span>
         <div class="inclus-body">
-          <strong>Exercices mentaux à appliquer chaque semaine</strong>
-          <p>Des outils que tu intègres dans ton quotidien entre les séances — pas des lectures, du vrai travail sur toi.</p>
+          <strong>Des exercices concrets à appliquer dans la semaine</strong>
+          <p>Pas de théorie en plus : de la pratique. Ce que tu travailles en séance, tu le vis dans ta semaine.</p>
         </div>
       </div>
       <div class="inclus-item">
         <span class="inclus-n">03</span>
         <div class="inclus-body">
-          <strong>Bilan complet toutes les 4 semaines</strong>
-          <p>On mesure le chemin parcouru, on voit ce qui a bougé dans ta tête et dans ta vie, et on ajuste le cap.</p>
+          <strong>Un suivi WhatsApp du lundi au vendredi</strong>
+          <p>Pour avancer entre les séances — poser tes questions, partager ce que tu vis, ne pas rester seule avec ce qui remonte.</p>
         </div>
       </div>
       <div class="inclus-item">
         <span class="inclus-n">04</span>
         <div class="inclus-body">
-          <strong>Plan alimentation + sport personnalisé</strong>
-          <p>En support du travail mental — adapté à ton corps, pour que la transformation soit aussi visible à l'extérieur.</p>
-        </div>
-      </div>
-      <div class="inclus-item">
-        <span class="inclus-n">05</span>
-        <div class="inclus-body">
-          <strong>Suivi alimentation WhatsApp lun–ven</strong>
-          <p>Tu m'envoies tes repas, je réponds, je corrige, j'ajuste. Un cadre simple pour ancrer les nouvelles habitudes.</p>
+          <strong>Un bilan toutes les 4 semaines</strong>
+          <p>Pour voir la femme que tu es en train de devenir — mesurer le chemin parcouru et ajuster ce qui vient.</p>
         </div>
       </div>
     </div>
@@ -881,38 +911,24 @@
   <div class="parcours-bg">
     <div class="wrap" style="padding-bottom:0;">
       <span class="label">Le programme</span>
-      <h2>Le parcours en 3 mois</h2>
+      <h2>Ton parcours en 3 mois</h2>
     </div>
     <div class="parcours-grid">
       <div class="parcours-card">
         <span class="parcours-mois">Mois 1</span>
-        <div class="parcours-titre">Comprendre</div>
-        <p class="parcours-desc">On identifie tes schémas, ce qui te bloque vraiment, et on pose les premières bases. Tu commences à te voir autrement.</p>
+        <div class="parcours-titre">Te retrouver</div>
+        <p class="parcours-desc">On met des mots sur ce qui t'empêche de te sentir légitime : tes schémas, tes croyances, ce que tu répètes sans t'en rendre compte. Tu découvres enfin qui tu es vraiment, au-delà de ce que tu montres.</p>
       </div>
       <div class="parcours-card">
         <span class="parcours-mois">Mois 2</span>
-        <div class="parcours-titre">Changer</div>
-        <p class="parcours-desc">Tu commences à réagir différemment — dans ta tête, dans ton corps, dans tes relations. Les gens autour de toi le remarquent.</p>
+        <div class="parcours-titre">Te choisir</div>
+        <p class="parcours-desc">Tu arrêtes de te mettre de côté. En amour, avec l'argent, au quotidien, tu apprends à poser tes limites, à prendre ta place et à décider pour toi. Chaque semaine, tu le vis concrètement.</p>
       </div>
       <div class="parcours-card">
         <span class="parcours-mois">Mois 3</span>
-        <div class="parcours-titre">Ancrer</div>
-        <p class="parcours-desc">Tu deviens autonome. Cette nouvelle version de toi n'est plus un effort — c'est qui tu es.</p>
+        <div class="parcours-titre">Devenir</div>
+        <p class="parcours-desc">Ce que tu as changé devient qui tu es. Tu repars confiante, alignée, et capable de continuer à grandir seule.</p>
       </div>
-    </div>
-  </div>
-
-  <!-- CE N'EST PAS POUR TOI -->
-  <div class="pasp">
-    <div class="pasp-inner">
-      <span class="label">Sois honnête avec toi-même</span>
-      <h2>Ce n'est <em>pas</em> pour toi si…</h2>
-      <div class="pasp-list">
-        <p class="pasp-item">Tu cherches une solution rapide sans vraiment faire le travail.</p>
-        <p class="pasp-item">Tu n'es pas prête à te remettre en question et à appliquer entre les séances.</p>
-        <p class="pasp-item">Tu veux juste un programme PDF à télécharger.</p>
-      </div>
-      <p class="pasp-note">Ici, on s'engage. Toi comme moi.</p>
     </div>
   </div>
 
@@ -934,15 +950,22 @@
         <p class="pricing-sub">3 mois · tout inclus · soit 1 050€ au total</p>
       </div>
     </div>
-    <p class="pricing-note">L'accès se fait uniquement sur candidature. Tu remplis le formulaire, je le lis personnellement et je reviens vers toi sous 48h. Si ton profil correspond, on échange en visio pour voir si on est faites pour travailler ensemble — et si oui, je t'envoie le lien de paiement.</p>
+    <p class="pricing-note">Tu investis déjà pour ton travail, ton image, ton confort. Ici, tu investis dans la personne qui porte tout le reste : toi.</p>
   </div>
 
-  <!-- FORMULAIRE -->
+  <!-- COMMENT REJOINDRE + FORMULAIRE -->
   <div class="form-section" id="candidature">
     <div class="form-inner">
-      <span class="label">Postuler</span>
-      <h2>Je candidate pour<br><em>L'Ascension Djen</em></h2>
-      <p class="form-intro">Remplis ce court formulaire. Je le lis personnellement et je reviens vers toi sous 48h — pour un échange en visio si ton profil correspond, et ensuite on voit comment on avance ensemble.</p>
+      <span class="label">Comment rejoindre L'Ascension</span>
+      <h2>Uniquement<br><em>sur candidature</em></h2>
+      <p class="form-intro">Les places sont limitées. Je n'accompagne que des femmes prêtes à se choisir.</p>
+
+      <div class="steps-list">
+        <div class="step-item"><span class="step-n">1</span><p>Tu remplis le formulaire de candidature.</p></div>
+        <div class="step-item"><span class="step-n">2</span><p>Je le lis personnellement et je te réponds sous 48h.</p></div>
+        <div class="step-item"><span class="step-n">3</span><p>Si ton profil correspond, je te propose une visio pour faire connaissance et voir si ça matche entre nous.</p></div>
+        <div class="step-item"><span class="step-n">4</span><p>Si ça matche, on se lance : tu règles ton accompagnement par lien de paiement sécurisé et on fixe ta première séance.</p></div>
+      </div>
 
       <form id="cand-form">
         <div class="form-row">
@@ -957,8 +980,13 @@
         </div>
 
         <div class="form-group">
-          <label for="situation">Décris-toi en quelques lignes</label>
-          <textarea id="situation" name="situation" placeholder="Où tu en es, ce que tu veux transformer, ce qui te bloque…" required></textarea>
+          <label for="ceQuiBloque">Ce qui te bloque aujourd'hui</label>
+          <textarea id="ceQuiBloque" name="ceQuiBloque" placeholder="Décris ce que tu vis, ce qui te retient d'avancer, ce que tu veux transformer…" required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="dejaEssaye">Ce que tu as déjà essayé</label>
+          <textarea id="dejaEssaye" name="dejaEssaye" placeholder="Livres, podcasts, thérapie, coaching… qu'est-ce que tu as tenté et pourquoi ça n'a pas suffi ?" style="min-height:90px;"></textarea>
         </div>
 
         <div class="form-group">
@@ -984,24 +1012,24 @@
     <h2>FAQ</h2>
     <div id="faq">
       <div class="faq-item">
-        <button class="faq-q">C'est quoi exactement le travail mental qu'on fait ? <span class="faq-ico">+</span></button>
-        <p class="faq-a">À chaque visio, on aborde un point psychologique précis — une croyance, un schéma, un blocage identifié ensemble. Je te donne des outils concrets pour l'appliquer dans la semaine. Ce n'est pas de la théorie, c'est du travail qui produit des résultats visibles.</p>
+        <button class="faq-q">Concrètement, on travaille sur quoi ? <span class="faq-ico">+</span></button>
+        <p class="faq-a">Sur ce qui t'empêche de te sentir à ta place : ta confiance, ta façon d'aimer et d'être aimée, ton rapport à l'argent, tes choix du quotidien. Chaque séance part d'une situation que tu vis.</p>
       </div>
       <div class="faq-item">
-        <button class="faq-q">La partie physique, c'est obligatoire ? <span class="faq-ico">+</span></button>
-        <p class="faq-a">Oui, parce que le corps fait partie de la transformation. Se réapproprier son corps, c'est aussi se réapproprier sa vie. Le plan alimentation + sport est orienté prise de masse — adapté à ton corps et à ce que tu as comme équipement.</p>
+        <button class="faq-q">J'ai déjà lu beaucoup de livres de développement personnel. Qu'est-ce qui change ici ? <span class="faq-ico">+</span></button>
+        <p class="faq-a">Les livres t'expliquent qui tu pourrais être. Ici, tu le deviens, semaine après semaine, avec quelqu'un qui te suit et te fait avancer.</p>
       </div>
       <div class="faq-item">
         <button class="faq-q">Et si je rate une visio ? <span class="faq-ico">+</span></button>
-        <p class="faq-a">On la décale dans la semaine. Le suivi WhatsApp continue quoi qu'il arrive.</p>
+        <p class="faq-a">On la décale dans la semaine.</p>
       </div>
       <div class="faq-item">
-        <button class="faq-q">En combien de temps je vois des résultats ? <span class="faq-ico">+</span></button>
-        <p class="faq-a">Les premières semaines, tu commences à voir les choses autrement — tes réactions changent, ton énergie change. Les résultats physiques et les changements dans ta vie viennent progressivement sur les 3 mois.</p>
+        <button class="faq-q">En combien de temps je vais voir un changement ? <span class="faq-ico">+</span></button>
+        <p class="faq-a">Les premiers déclics arrivent souvent dès les premières séances. La femme que tu deviens, elle, se construit sur les 3 mois.</p>
       </div>
       <div class="faq-item">
-        <button class="faq-q">Je peux continuer après les 3 mois ? <span class="faq-ico">+</span></button>
-        <p class="faq-a">Oui, on peut prolonger si tu le souhaites.</p>
+        <button class="faq-q">Est-ce qu'on peut continuer après 3 mois ? <span class="faq-ico">+</span></button>
+        <p class="faq-a">Oui, on en parle ensemble lors du dernier bilan.</p>
       </div>
     </div>
   </div>
@@ -1010,8 +1038,8 @@
   <div class="rule"></div>
   <div class="fin">
     <p>Dans 3 mois, tu peux être exactement au même endroit.<br>À regarder les autres avancer. À attendre que quelque chose change.</p>
-    <p>Ou tu peux être celle qui a enfin compris qui elle est — et qui a arrêté de subir pour commencer à choisir.</p>
-    <p class="strong-line">La différence, ce n'est pas la motivation.<br>C'est le cadre. Et la personne qui t'accompagne.</p>
+    <p>Ou tu peux être celle qui a enfin compris qui elle est — et qui a arrêté d'attendre pour commencer à vivre.</p>
+    <p class="strong-line">La différence, ce n'est pas la motivation.<br>C'est la femme que tu choisis de devenir.</p>
     <div class="fin-cta">
       <a class="btn" href="#candidature">Je candidate pour L'Ascension Djen</a>
     </div>
@@ -1020,7 +1048,7 @@
   <!-- FOOTER -->
   <footer>
     <p>L'Ascension Djen — Accompagnement individuel</p>
-    <p style="margin-top:8px;max-width:540px;margin-left:auto;margin-right:auto;">Cet accompagnement est un coaching en habitudes de vie, sport et mindset. Il ne remplace pas un suivi médical, diététique ou psychologique. En cas de problème de santé, consulte un professionnel.</p>
+    <p style="margin-top:8px;max-width:540px;margin-left:auto;margin-right:auto;">Cet accompagnement ne remplace pas un suivi médical ou psychologique.</p>
   </footer>
 
   <script>
@@ -1048,10 +1076,11 @@
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
-            prenom:    document.getElementById('prenom').value.trim(),
-            email:     document.getElementById('email').value.trim(),
-            situation: document.getElementById('situation').value.trim(),
-            pourquoi:  document.getElementById('pourquoi').value.trim(),
+            prenom:       document.getElementById('prenom').value.trim(),
+            email:        document.getElementById('email').value.trim(),
+            ceQuiBloque:  document.getElementById('ceQuiBloque').value.trim(),
+            dejaEssaye:   document.getElementById('dejaEssaye').value.trim(),
+            pourquoi:     document.getElementById('pourquoi').value.trim(),
           }),
         });
         const json = await res.json();

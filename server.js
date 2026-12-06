@@ -208,15 +208,15 @@ RÈGLES ABSOLUES :
 
 // ─── POST /api/candidature ───────────────────────────────────────────────────
 app.post('/api/candidature', async (req, res) => {
-  const { prenom, email, situation, pourquoi } = req.body;
+  const { prenom, email, ceQuiBloque, dejaEssaye, pourquoi } = req.body;
   if (!prenom || !email) return res.json({ ok: false });
 
   const now = new Date().toLocaleString('fr-FR', { timeZone: 'Europe/Paris' });
 
   try {
     await resend.emails.send({
-      from: 'L\'Ascension Djen <contact@lamethodedjen.fr>',
-      to: 'contact@lamethodedjen.fr',
+      from: 'L\'Ascension Djen <onboarding@resend.dev>',
+      to: process.env.EMAIL_DJEN,
       subject: `✦ Nouvelle candidature — ${prenom}`,
       html: `
 <div style="font-family:sans-serif;max-width:620px;color:#1A1416;">
@@ -231,8 +231,10 @@ app.post('/api/candidature', async (req, res) => {
       <td style="padding:10px 14px;font-size:0.95rem;border-bottom:1px solid #F0E8EC;"><a href="mailto:${email}" style="color:#922245;">${email}</a></td>
     </tr>
   </table>
-  <p style="font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;color:#6A5560;margin-bottom:8px;">Sa situation</p>
-  <p style="font-size:0.93rem;color:#1A1416;line-height:1.75;white-space:pre-wrap;background:#F8F6F3;padding:16px;margin-bottom:24px;">${situation || '—'}</p>
+  <p style="font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;color:#6A5560;margin-bottom:8px;">Ce qui la bloque aujourd'hui</p>
+  <p style="font-size:0.93rem;color:#1A1416;line-height:1.75;white-space:pre-wrap;background:#F8F6F3;padding:16px;margin-bottom:24px;">${ceQuiBloque || '—'}</p>
+  <p style="font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;color:#6A5560;margin-bottom:8px;">Ce qu'elle a déjà essayé</p>
+  <p style="font-size:0.93rem;color:#1A1416;line-height:1.75;white-space:pre-wrap;background:#F8F6F3;padding:16px;margin-bottom:24px;">${dejaEssaye || '—'}</p>
   <p style="font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;color:#6A5560;margin-bottom:8px;">Pourquoi maintenant</p>
   <p style="font-size:0.93rem;color:#1A1416;line-height:1.75;white-space:pre-wrap;background:#F8F6F3;padding:16px;">${pourquoi || '—'}</p>
 </div>`,
