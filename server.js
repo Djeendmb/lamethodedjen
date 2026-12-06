@@ -214,8 +214,8 @@ app.post('/api/candidature', async (req, res) => {
   const now = new Date().toLocaleString('fr-FR', { timeZone: 'Europe/Paris' });
 
   try {
-    await resend.emails.send({
-      from: 'L\'Ascension Djen <onboarding@resend.dev>',
+    const { error: sendError } = await resend.emails.send({
+      from: 'L\'Ascension Djen <contact@lamethodedjen.fr>',
       to: process.env.EMAIL_DJEN,
       subject: `✦ Nouvelle candidature — ${prenom}`,
       html: `
@@ -239,6 +239,7 @@ app.post('/api/candidature', async (req, res) => {
   <p style="font-size:0.93rem;color:#1A1416;line-height:1.75;white-space:pre-wrap;background:#F8F6F3;padding:16px;">${pourquoi || '—'}</p>
 </div>`,
     });
+    if (sendError) throw new Error(sendError.message);
   } catch (err) {
     console.error('Candidature email error:', err.message);
     return res.json({ ok: false });
@@ -692,7 +693,7 @@ app.post('/api/quiz-submit', async (req, res) => {
 
   try {
     await resend.emails.send({
-      from: 'L\'Ascension Djen <onboarding@resend.dev>',
+      from: 'L\'Ascension Djen <contact@lamethodedjen.fr>',
       to: process.env.EMAIL_DJEN,
       subject: `${prioritaire ? '⭐ PRIORITAIRE — ' : ''}Quiz — ${prenom} · ${profileName}`,
       html: `
