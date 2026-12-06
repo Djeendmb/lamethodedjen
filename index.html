@@ -72,7 +72,22 @@
 
     .nav-cta:hover { opacity: 0.65; }
 
-    @media (max-width: 600px) { nav { padding: 0 20px; } }
+    .nav-quiz {
+      font-size: 0.7rem;
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-mid);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav-quiz:hover { color: var(--rose); }
+
+    @media (max-width: 600px) {
+      nav { padding: 0 20px; }
+      .nav-quiz { display: none; }
+    }
 
     /* ── HERO ─────────────────────────────────────────────────── */
     .hero {
@@ -802,7 +817,10 @@
   <!-- NAV -->
   <nav>
     <a class="nav-logo" href="#">L'Ascension Djen</a>
-    <a class="nav-cta" href="#candidature">Je candidate</a>
+    <div style="display:flex;align-items:center;gap:28px;">
+      <a class="nav-quiz" href="/quiz">Faire le quiz</a>
+      <a class="nav-cta" href="#candidature">Je candidate</a>
+    </div>
   </nav>
 
   <!-- HERO -->
@@ -951,6 +969,14 @@
       </div>
     </div>
     <p class="pricing-note">Tu investis déjà pour ton travail, ton image, ton confort. Ici, tu investis dans la personne qui porte tout le reste : toi.</p>
+  </div>
+
+  <!-- QUIZ TEASER -->
+  <div style="background:var(--rose-pale);padding:52px 24px;text-align:center;">
+    <span style="display:inline-block;font-size:0.7rem;font-weight:500;letter-spacing:0.18em;text-transform:uppercase;color:var(--rose);margin-bottom:16px;">Tu ne sais pas si L'Ascension est pour toi ?</span>
+    <h2 style="font-family:'Cormorant Garamond',serif;font-size:clamp(1.5rem,4vw,2rem);font-weight:400;line-height:1.25;margin-bottom:14px;">Commence par le quiz —<br><em style="font-style:italic;">découvre quelle version de toi a pris ta place.</em></h2>
+    <p style="font-size:0.88rem;font-weight:300;color:var(--ink-mid);line-height:1.75;max-width:400px;margin:0 auto 32px;">7 questions. Gratuit. Résultat immédiat.</p>
+    <a href="/quiz" style="display:inline-block;font-size:0.72rem;font-weight:500;letter-spacing:0.16em;text-transform:uppercase;color:var(--rose);text-decoration:none;border:1px solid var(--rose);padding:14px 36px;transition:background 0.2s,color 0.2s;" onmouseover="this.style.background='var(--rose)';this.style.color='#fff'" onmouseout="this.style.background='transparent';this.style.color='var(--rose)'">Faire le quiz →</a>
   </div>
 
   <!-- COMMENT REJOINDRE + FORMULAIRE -->
